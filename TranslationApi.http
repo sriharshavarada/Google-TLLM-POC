@@ -1,0 +1,37 @@
+@TranslationApi_HostAddress = https://localhost:7290
+@AccessToken = REPLACE_WITH_GOOGLE_OAUTH_ACCESS_TOKEN
+
+GET {{TranslationApi_HostAddress}}/
+Accept: application/json
+
+###
+
+POST {{TranslationApi_HostAddress}}/Translation/TranslateString?isFile=false
+Content-Type: application/json
+Accept: text/plain
+Authorization: Bearer {{AccessToken}}
+
+{
+  "textToTranslate": "Candidate import successfully",
+  "teamSelection": "string",
+  "comment": "string",
+  "selectedLanguages": [ "ar-sa", "az" ],
+  "customLanguage": "string"
+}
+
+###
+
+POST {{TranslationApi_HostAddress}}/Translation/TranslateString?isFile=false
+Content-Type: application/json
+Accept: text/plain
+Authorization: Bearer {{AccessToken}}
+
+{
+  "textToTranslate": "Candidate import completed successfully",
+  "teamSelection": "Recruiting",
+  "comment": "From API test",
+  "selectedLanguages": [ "ar-sa", "az", "es" ],
+  "customLanguage": ""
+}
+
+###
